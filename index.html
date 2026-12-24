@@ -2,406 +2,864 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <meta name="theme-color" content="#10271e">
 <title>For My Honey ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --green:#10271e;
-  --green2:#1b3b2c;
-  --burgundy:#641f32;
-  --gold:#d8b66b;
-  --cream:#f8eedc;
+ --green:#10271e;
+ --green2:#1b4030;
+ --red:#792f40;
+ --gold:#e5c47e;
+ --cream:#fff3df;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:var(--green);
-  color:var(--cream);
-  font-family:'Montserrat',sans-serif;
-  text-align:center;
-  overflow-x:hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--green);color:var(--cream);
+ font-family:Montserrat,sans-serif;overflow:hidden;
 }
-button {font:inherit;cursor:pointer}
-.snow {
-  position:fixed;
-  top:-15px;
-  color:white;
-  pointer-events:none;
-  z-index:5;
-  animation:fall linear infinite;
-  opacity:.65;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+#musicBtn{
+ position:fixed;z-index:99;right:15px;top:15px;
+ border:1px solid var(--gold);background:#18382a;
+ color:var(--gold);border-radius:50%;width:43px;height:43px;
+ font-size:20px;
 }
-@keyframes fall {
-  to {transform:translateY(110vh) rotate(360deg)}
+#musicBtn.playing{animation:rotate 5s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+#progress{
+ position:fixed;z-index:100;top:0;left:0;
+ height:3px;width:0;background:var(--gold);transition:.5s;
 }
-.hero {
-  min-height:100svh;
-  padding:90px 22px 65px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  background:
-    radial-gradient(ellipse at center,#294b37 0%,#10271e 65%);
-  position:relative;
+.page{
+ display:none;position:absolute;inset:0;overflow-y:auto;
+ padding:65px 22px 95px;align-items:center;
+ justify-content:center;flex-direction:column;text-align:center;
+ background:radial-gradient(ellipse at top,#244735,transparent 65%),
+ linear-gradient(145deg,#10271e,#091810);
 }
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:10px;
-  text-transform:uppercase;
+.page.active{display:flex;animation:pageIn .65s ease both}
+@keyframes pageIn{
+ from{opacity:0;transform:scale(.96) translateY(15px)}
+ to{opacity:1;transform:none}
 }
-h1 {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(60px,14vw,100px);
-  line-height:1.1;
-  color:var(--gold);
-  font-weight:400;
-  margin:25px 0 10px;
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:400;margin:10px 0}
+h1{font-size:clamp(40px,10vw,68px)}
+h2{font-size:clamp(30px,8vw,45px)}
+p{max-width:490px;line-height:1.8;color:#eee0c8}
+.script{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(36px,9vw,58px)}
+.gold{color:var(--gold)}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.small{font-size:11px;color:#c8b99d}
+.btn{
+ border:1px solid var(--gold);border-radius:30px;
+ padding:13px 23px;margin:7px;color:white;
+ background:linear-gradient(135deg,#8d3949,#602534);
+ box-shadow:0 5px 20px #0005;transition:.25s;
 }
-.subtitle {
-  font-family:'Cormorant Garamond',serif;
-  font-size:24px;
-  font-style:italic;
-  color:#f5e6cf;
+.btn:active{transform:scale(.94)}
+.btn.alt{background:#18382a}
+.card{
+ background:#ffffff0b;border:1px solid #d8bd7855;
+ border-radius:18px;padding:20px;width:100%;
+ max-width:460px;margin:10px auto;backdrop-filter:blur(8px);
 }
-.heart {
-  color:#d78a91;
-  font-size:30px;
-  margin:22px;
-  animation:pulse 1.8s infinite;
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;width:100%;max-width:470px;
 }
-@keyframes pulse {
-  50% {transform:scale(1.3)}
+.tile{
+ background:#ffffff0c;border:1px solid #d8bd7860;
+ border-radius:16px;color:var(--cream);
+ padding:17px 8px;min-height:88px;transition:.25s;
 }
-.gold-line {
-  width:65px;
-  height:1px;
-  background:var(--gold);
-  margin:25px auto;
+.tile:active{transform:scale(.94);background:#ffffff20}
+input,textarea{
+ width:100%;max-width:390px;padding:13px;margin:8px;
+ background:#ffffff10;border:1px solid var(--gold);
+ border-radius:12px;color:white;
 }
-.section {
-  padding:85px 22px;
-  max-width:850px;
-  margin:auto;
+textarea{min-height:100px}
+#nav{
+ position:fixed;z-index:80;bottom:12px;left:0;right:0;
+ display:flex;justify-content:center;gap:12px;pointer-events:none;
 }
-.section h2 {
-  font-family:'Great Vibes',cursive;
-  font-size:55px;
-  color:var(--gold);
-  font-weight:400;
-  margin:0 0 20px;
+#nav button{pointer-events:auto}
+#modal{
+ display:none;position:fixed;inset:0;z-index:200;
+ background:#07140fee;align-items:center;justify-content:center;
+ padding:20px;
 }
-.section p {
-  line-height:1.9;
-  font-size:14px;
-  color:#eadfce;
+#modal.show{display:flex}
+#modalBox{
+ width:min(440px,100%);padding:28px;
+ border:1px solid var(--gold);border-radius:22px;
+ background:#18382a;animation:pageIn .4s;
 }
-.music-box {
-  background:rgba(255,255,255,.055);
-  border:1px solid rgba(216,182,107,.35);
-  border-radius:20px;
-  padding:25px 18px;
-  max-width:380px;
-  margin:35px auto 0;
+#modalText{white-space:pre-line;line-height:1.9}
+.gift{font-size:70px;display:inline-block;animation:bounce 2s infinite}
+@keyframes bounce{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 50%{transform:translateY(-12px) rotate(5deg)}
 }
-.music-title {
-  font-family:'Cormorant Garamond',serif;
-  font-size:24px;
-  color:var(--gold);
+.glow{animation:glow 2s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 25px #e8c779}}
+.floating{
+ position:fixed;z-index:2;pointer-events:none;
+ animation:floatUp linear forwards;
 }
-.music-status {
-  font-size:11px;
-  color:#d8cbb8;
-  margin:12px 0;
-  min-height:16px;
+@keyframes floatUp{
+ from{transform:translateY(20px) rotate(0);opacity:0}
+ 15%{opacity:.85}
+ to{transform:translateY(-110vh) rotate(180deg);opacity:0}
 }
-.btn {
-  border:1px solid var(--gold);
-  background:transparent;
-  color:var(--gold);
-  border-radius:30px;
-  padding:13px 25px;
-  margin:8px 5px;
-  font-size:11px;
-  letter-spacing:1px;
-  transition:.3s;
+#fireworks{position:fixed;inset:0;z-index:150;pointer-events:none}
+.star{
+ background:none;border:0;color:var(--gold);
+ font-size:36px;padding:12px;
 }
-.btn:hover {
-  background:var(--gold);
-  color:var(--green);
+.star.done{color:#fff5c4;text-shadow:0 0 20px gold;transform:scale(1.3)}
+#wheel{
+ width:230px;height:230px;border-radius:50%;
+ border:5px solid var(--gold);margin:20px auto;
+ background:conic-gradient(#8b3545 0 60deg,#183c2b 60deg 120deg,
+ #9b7641 120deg 180deg,#76303f 180deg 240deg,
+ #1c4934 240deg 300deg,#a17c45 300deg);
+ transition:transform 4s cubic-bezier(.15,.75,.15,1);
 }
-.btn.primary {
-  background:var(--gold);
-  color:var(--green);
+.jar{font-size:100px;display:block;transition:.3s}
+.shake{animation:shake .5s}
+@keyframes shake{
+ 25%{transform:rotate(15deg)}
+ 75%{transform:rotate(-15deg)}
 }
-.letter {
-  background:#f5ead5;
-  color:#35271e;
-  padding:35px 27px;
-  border-radius:5px;
-  max-width:570px;
-  margin:30px auto;
-  box-shadow:0 15px 45px #0004;
-  transform:rotate(-1deg);
+.scratch{
+ padding:30px;border:1px dashed var(--gold);
+ border-radius:15px;background:#ffffff0b;cursor:pointer;
 }
-.letter h3 {
-  font-family:'Great Vibes',cursive;
-  color:#76283b;
-  font-size:40px;
-  font-weight:400;
-  margin:0 0 20px;
+.hidden{display:none!important}
+.photo{
+ width:100%;aspect-ratio:1;object-fit:cover;
+ border-radius:14px;border:1px solid var(--gold);
 }
-.letter p {
-  color:#493a30;
-  font-family:'Cormorant Garamond',serif;
-  font-size:19px;
-  line-height:1.8;
-  text-align:left;
+#catchArea{
+ height:230px;width:100%;max-width:420px;
+ border:1px solid #d8bd7855;border-radius:15px;
+ position:relative;overflow:hidden;
 }
-.gifts {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-  max-width:550px;
-  margin:30px auto;
+.catchHeart{position:absolute;font-size:30px;cursor:pointer}
+#matchGrid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:8px;max-width:400px;width:100%;
 }
-.gift {
-  min-height:125px;
-  background:linear-gradient(145deg,#762b40,#4b1729);
-  border:1px solid #c49c59;
-  border-radius:15px;
-  padding:20px 10px;
-  color:var(--cream);
-  transition:.3s;
+.match{
+ height:65px;border:1px solid var(--gold);
+ background:#193b2b;color:var(--gold);
+ border-radius:10px;font-size:24px;
 }
-.gift:hover {transform:translateY(-5px)}
-.gift span {
-  display:block;
-  font-size:30px;
-  margin-bottom:10px;
-}
-.gift small {font-size:11px;letter-spacing:1px}
-.surprise {
-  display:none;
-  background:rgba(255,255,255,.07);
-  border:1px solid #b99a5c;
-  padding:25px;
-  border-radius:15px;
-  max-width:500px;
-  margin:20px auto;
-  animation:appear .5s ease;
-}
-.surprise.show {display:block}
-@keyframes appear {
-  from {opacity:0;transform:translateY(15px)}
-  to {opacity:1;transform:translateY(0)}
-}
-.photos {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  max-width:570px;
-  margin:30px auto;
-}
-.photo {
-  min-height:190px;
-  background:linear-gradient(145deg,#294b37,#641f32);
-  border:1px solid #b99a5c;
-  border-radius:12px;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#f5e6cf;
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
-}
-.photo img {
-  width:100%;
-  height:100%;
-  min-height:190px;
-  object-fit:cover;
-}
-.final {
-  padding:100px 20px;
-  background:linear-gradient(#10271e,#1b3428);
-}
-.final h2 {
-  font-family:'Great Vibes',cursive;
-  color:var(--gold);
-  font-size:65px;
-  font-weight:400;
-}
-footer {
-  padding:25px;
-  color:#bcae98;
-  font-size:10px;
-  letter-spacing:2px;
-}
+.ornament{font-size:38px;display:inline-block;padding:10px;cursor:pointer}
 </style>
 </head>
 
 <body>
+<audio id="ourSong" src="song.mp3.mp3" preload="auto" loop playsinline></audio>
+<div id="progress"></div>
+<button id="musicBtn" onclick="toggleMusic()">♫</button>
+<canvas id="fireworks"></canvas>
 
-<div class="hero">
-  <div class="eyebrow">December 25 · A little Christmas surprise</div>
-  <h1>Merry Christmas,<br>My Honey</h1>
-  <div class="subtitle">A little piece of my heart, just for you.</div>
-  <div class="heart">♡</div>
-  <div class="gold-line"></div>
-  <p>Even miles apart, you're my favorite part of Christmas.</p>
-  <button class="btn primary" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
-    Open your surprise ↓
-  </button>
+<!-- 1 WELCOME -->
+<section class="page active">
+ <div class="eyebrow">December 25 · A little Christmas magic</div>
+ <div class="gift">🎁</div>
+ <div class="script">For my honey</div>
+ <h1 class="glow">Merry Christmas ♡</h1>
+ <p>i made something special for you. it's a little place filled with my love, my thoughts, and all the things i wish i could tell you in person.</p>
+ <p class="gold">Ready to open your surprises?</p>
+ <button class="btn" onclick="startExperience()">Open your gift ♡</button>
+</section>
+
+<!-- 2 LETTER -->
+<section class="page">
+ <div class="eyebrow">A letter from me to you</div>
+ <h2 class="script">My dearest honey,</h2>
+ <div class="card"><p id="typed"></p></div>
+ <button class="btn" onclick="showLetter()">Read my letter again</button>
+</section>
+
+<!-- 3 GIFTS -->
+<section class="page">
+ <div class="eyebrow">Choose a present</div>
+ <h2>Four little gifts 🎁</h2>
+ <div class="grid">
+  <button class="tile" onclick="gift(0)">🎀<br>When you miss me</button>
+  <button class="tile" onclick="gift(1)">💌<br>A little reminder</button>
+  <button class="tile" onclick="gift(2)">🧸<br>A virtual hug</button>
+  <button class="tile" onclick="gift(3)">💍<br>A promise</button>
+ </div>
+</section>
+
+<!-- 4 OPEN WHEN -->
+<section class="page">
+ <div class="eyebrow">For every kind of day</div>
+ <h2>Open when... 💌</h2>
+ <div class="grid">
+  <button class="tile" onclick="openWhen(0)">🥺<br>You miss me</button>
+  <button class="tile" onclick="openWhen(1)">😔<br>You're sad</button>
+  <button class="tile" onclick="openWhen(2)">😴<br>You can't sleep</button>
+  <button class="tile" onclick="openWhen(3)">🥰<br>You need love</button>
+  <button class="tile" onclick="openWhen(4)">💭<br>You doubt us</button>
+  <button class="tile" onclick="openWhen(5)">🌷<br>You need a smile</button>
+ </div>
+</section>
+
+<!-- 5 WISH -->
+<section class="page">
+ <div class="eyebrow">Make a little wish</div>
+ <h2>Close your eyes ✨</h2>
+ <div class="gift">🌠</div>
+ <p>Think of something you wish for. Tap when you're ready.</p>
+ <button class="btn" onclick="wish()">Make a wish ♡</button>
+ <p id="wishResult" class="gold"></p>
+</section>
+
+<!-- 6 SCRATCH -->
+<section class="page">
+ <div class="eyebrow">A secret underneath</div>
+ <h2>Something for you</h2>
+ <p>Tap the hidden message to reveal it.</p>
+ <div class="scratch" onclick="revealScratch()">
+  <div id="scratchCover">✨ TAP TO REVEAL ✨</div>
+  <div id="scratchMessage" class="hidden script">you are my favorite person. always. ♡</div>
+ </div>
+</section>
+
+<!-- 7 FUTURE -->
+<section class="page">
+ <div class="eyebrow">A little dream of ours</div>
+ <h2>Someday, together</h2>
+ <div class="grid">
+  <button class="tile" onclick="pop('Our first hug','i imagine holding you so tightly and not wanting to let go. no screen, no distance, just us.')">🫂<br>Our first hug</button>
+  <button class="tile" onclick="pop('Our first date','a simple date, lots of pictures, silly conversations, and a memory i will keep forever.')">🌹<br>Our first date</button>
+  <button class="tile" onclick="pop('Our ordinary days','even the most ordinary days will feel special when i get to spend them beside you.')">🏡<br>Ordinary days</button>
+  <button class="tile" onclick="pop('Our future','i just want us to keep choosing each other.')">🌙<br>Our future</button>
+ </div>
+</section>
+
+<!-- 8 PHOTOS -->
+<section class="page">
+ <div class="eyebrow">Little pieces of us</div>
+ <h2>Our memories 📸</h2>
+ <div class="grid">
+  <img class="photo" src="photo1.jpg" onerror="this.style.display='none'">
+  <img class="photo" src="photo2.jpg" onerror="this.style.display='none'">
+  <img class="photo" src="photo3.jpg" onerror="this.style.display='none'">
+  <img class="photo" src="photo4.jpg" onerror="this.style.display='none'">
+ </div>
+ <p class="small">optional: add your pictures using these filenames.</p>
+</section>
+
+<!-- 9 HER WISH -->
+<section class="page">
+ <div class="eyebrow">I want to know your heart</div>
+ <h2>Tell me something, honey ♡</h2>
+ <div class="card">
+  <p>what's your wish when i get home?</p>
+  <textarea id="herWish" placeholder="tell me everything..."></textarea>
+  <button class="btn" onclick="saveWish()">Keep my answer</button>
+  <p id="wishSaved" class="gold"></p>
+ </div>
+ <p class="small">her answer stays on this device. it won't automatically send to me.</p>
+</section>
+
+<!-- 10 COUNTDOWN -->
+<section class="page">
+ <div class="eyebrow">Until the day we meet</div>
+ <h2>Our first hello 🥹</h2>
+ <p>Choose the date you hope we'll finally see each other.</p>
+ <input type="date" id="meetDate">
+ <button class="btn" onclick="countdown()">Save our date</button>
+ <h2 id="countdownText" class="gold"></h2>
+</section>
+
+<!-- 11 SECRET PASSWORD -->
+<section class="page">
+ <div class="eyebrow">A secret just for you</div>
+ <h2>Unlock my secret 🔐</h2>
+ <p>Secret question: what's my favorite band?</p>
+ <input id="password" placeholder="Enter your answer">
+ <button class="btn" onclick="unlockSecret()">Unlock ♡</button>
+ <p id="secretResult" class="gold"></p>
+</section>
+
+<!-- 12 LOVE WHEEL -->
+<section class="page">
+ <div class="eyebrow">Let's play</div>
+ <h2>Spin the love wheel 🎡</h2>
+ <div id="wheel"></div>
+ <button class="btn" onclick="spinWheel()">Spin for a surprise</button>
+ <p id="wheelResult" class="gold"></p>
+</section>
+
+<!-- 13 MYSTERY PRIZES -->
+<section class="page">
+ <div class="eyebrow">A very special prize room</div>
+ <h2>Choose your mystery gift 🎁</h2>
+ <p>Every present has a surprise inside. Choose wisely, honey!</p>
+ <div class="grid">
+  <button class="tile" onclick="prize(0)">🎁<br>Prize no. 1</button>
+  <button class="tile" onclick="prize(1)">🎀<br>Prize no. 2</button>
+  <button class="tile" onclick="prize(2)">💝<br>Prize no. 3</button>
+  <button class="tile" onclick="prize(3)">🌹<br>Prize no. 4</button>
+  <button class="tile" onclick="prize(4)">✨<br>Prize no. 5</button>
+  <button class="tile" onclick="prize(5)">🧸<br>Prize no. 6</button>
+ </div>
+ <p class="small">you can open every prize. no losing here ♡</p>
+</section>
+
+<!-- 14 CONSTELLATION -->
+<section class="page">
+ <div class="eyebrow">Find our stars</div>
+ <h2>Our little universe ✨</h2>
+ <p>Tap every star to reveal a little message.</p>
+ <div>
+  <button class="star" onclick="star(0,this)">✦</button>
+  <button class="star" onclick="star(1,this)">✦</button>
+  <button class="star" onclick="star(2,this)">✦</button>
+  <button class="star" onclick="star(3,this)">✦</button>
+  <button class="star" onclick="star(4,this)">✦</button>
+ </div>
+ <p id="starMessage" class="gold"></p>
+</section>
+
+<!-- 15 KISS JAR -->
+<section class="page">
+ <div class="eyebrow">A jar full of affection</div>
+ <h2>One kiss for you 💋</h2>
+ <span id="jar" class="jar">🫙</span>
+ <button class="btn" onclick="shakeJar()">Shake the jar</button>
+ <p id="kissMessage" class="gold"></p>
+</section>
+
+<!-- 16 TREASURE HUNT -->
+<section class="page">
+ <div class="eyebrow">Follow the clues</div>
+ <h2>Our little treasure hunt 🗺️</h2>
+ <div class="card">
+  <p id="clue">Clue 1: I am something you can feel even when we're far apart. What am I?</p>
+  <input id="clueAnswer" placeholder="Your answer...">
+  <button class="btn" onclick="checkClue()">Submit answer</button>
+  <p id="clueResult"></p>
+ </div>
+</section>
+
+<!-- 17 FUTURE MESSAGE -->
+<section class="page">
+ <div class="eyebrow">A message from the future</div>
+ <h2>Incoming message ☎️</h2>
+ <div class="gift">📞</div>
+ <p>Someone from your future is calling...</p>
+ <button class="btn" onclick="pop('A message from the future','hi honey. it is me, from the day we finally get to be together. thank you for waiting, loving, and believing in us. i hope you know every little step was worth it. see you soon. ♡')">Answer the call</button>
+</section>
+
+<!-- 18 SNOW GLOBE -->
+<section class="page">
+ <div class="eyebrow">A tiny winter world</div>
+ <h2>Our snow globe ❄️</h2>
+ <button class="gift" onclick="snowGlobe()">🔮</button>
+ <p>Tap the globe to make it snow.</p>
+ <p id="snowMessage" class="gold"></p>
+</section>
+
+<!-- 19 TWELVE REASONS -->
+<section class="page">
+ <div class="eyebrow">Twelve little reasons</div>
+ <h2>Why I choose you ❤️</h2>
+ <div class="grid" id="reasons"></div>
+</section>
+
+<!-- 20 CATCH HEARTS -->
+<section class="page">
+ <div class="eyebrow">A little challenge</div>
+ <h2>Catch my hearts 💗</h2>
+ <p>Catch as many as you can!</p>
+ <div id="catchArea"></div>
+ <p id="score">Hearts caught: 0</p>
+ <button class="btn" onclick="startCatch()">Start game</button>
+</section>
+
+<!-- 21 FIND HEART -->
+<section class="page">
+ <div class="eyebrow">Can you find it?</div>
+ <h2>Find the hidden heart 💗</h2>
+ <p>Tap the Christmas ornaments until you find the special one.</p>
+ <div id="ornaments">
+  <span class="ornament" onclick="findOrnament(this)">🎄</span>
+  <span class="ornament" onclick="findOrnament(this)">🔔</span>
+  <span class="ornament" onclick="findOrnament(this)">🎁</span>
+  <span class="ornament" onclick="findOrnament(this)">⭐</span>
+  <span class="ornament" onclick="findOrnament(this)">🎄</span>
+  <span class="ornament" onclick="findOrnament(this)">🕯️</span>
+  <span class="ornament" onclick="findOrnament(this)">🎀</span>
+  <span class="ornament" onclick="findOrnament(this)">❄️</span>
+ </div>
+ <p id="ornamentResult" class="gold"></p>
+</section>
+
+<!-- 22 MEMORY GAME -->
+<section class="page">
+ <div class="eyebrow">One last game</div>
+ <h2>Match the love ♡</h2>
+ <p>Find all the matching pairs.</p>
+ <div id="matchGrid"></div>
+ <p id="matchResult" class="gold"></p>
+ <button class="btn" onclick="newMatch()">Play again</button>
+</section>
+
+<!-- 23 FINAL BOX -->
+<section class="page">
+ <div class="eyebrow">You found your way here</div>
+ <h2>The final mystery box 🎁</h2>
+ <button class="gift" onclick="finalBox()">🎁</button>
+ <p>Tap to open your last surprise.</p>
+ <p id="finalMessage" class="script"></p>
+</section>
+
+<!-- 24 FINAL -->
+<section class="page">
+ <div class="eyebrow">From my heart to yours</div>
+ <div class="script">To my honey,</div>
+ <h1 class="glow">I choose you. ♡</h1>
+ <p>merry christmas, my love. thank you for being part of my life. distance may keep us from holding hands for now, but it will never change how much you mean to me.</p>
+ <p>one day, i'll be right there beside you. no more goodbyes through a screen. just us, finally.</p>
+ <p class="script">I love you, always.</p>
+ <button class="btn" onclick="fireworks();hearts(25)">One more time ✨</button>
+</section>
+
+<div id="nav">
+ <button class="btn alt" id="backBtn" onclick="move(-1)">← Back</button>
+ <button class="btn" id="nextBtn" onclick="move(1)">Next →</button>
 </div>
 
-<section class="section" id="music">
-  <div class="eyebrow">First, a song for you</div>
-  <h2>Our little soundtrack</h2>
-  <p>I wish I could be beside you right now, listening to this together.</p>
-
-  <div class="music-box">
-    <div style="font-size:30px">♫ ♡</div>
-    <div class="music-title">A song for my honey</div>
-    <div class="music-status" id="musicStatus">Ready when you are ♡</div>
-    <button class="btn primary" id="playButton" onclick="toggleMusic()">▶ Play our song</button>
-    <audio id="ourSong" src="song.mp3.mp3" preload="auto" loop playsinline></audio>
-  </div>
-</section>
-
-<section class="section">
-  <div class="eyebrow">Something from my heart</div>
-  <h2>A letter for you</h2>
-  <div class="letter">
-    <h3>My dearest honey,</h3>
-    <p>
-      Merry Christmas, my love. ♡
-      <br><br>
-      I wish I could hold your hand, hug you tightly, and spend this Christmas right beside you. Even though distance keeps us apart, please know that you're always close to my heart.
-      <br><br>
-      Thank you for being part of my life, for the little moments, the laughter, and even the days when things aren't easy. I may not be perfect, but I want to keep learning how to love you better.
-      <br><br>
-      I hope this Christmas reminds you how special you are to me. I can't wait for the day when we no longer have to celebrate through a screen.
-      <br><br>
-      Until then, it's still you. Always you.
-      <br><br>
-      With all my love,<br>
-      Your honey ♡
-    </p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="eyebrow">A few little surprises</div>
-  <h2>Open your gifts</h2>
-  <p>Each little present has something I want you to know.</p>
-
-  <div class="gifts">
-    <button class="gift" onclick="showGift(0)"><span>🎁</span><small>OPEN ME</small></button>
-    <button class="gift" onclick="showGift(1)"><span>💌</span><small>A LITTLE NOTE</small></button>
-    <button class="gift" onclick="showGift(2)"><span>⭐</span><small>MY WISH</small></button>
-    <button class="gift" onclick="showGift(3)"><span>❤️</span><small>ONE MORE THING</small></button>
-  </div>
-
-  <div class="surprise" id="surprise">
-    <p id="surpriseText"></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="eyebrow">Little memories</div>
-  <h2>Our favorite moments</h2>
-  <p>I'll always treasure the memories we make, big or small.</p>
-  <div class="photos">
-    <div class="photo"><img src="photo1.jpg" alt="Our memory" onerror="this.parentElement.innerHTML='♡ Our memory ♡'"></div>
-    <div class="photo"><img src="photo2.jpg" alt="A special moment" onerror="this.parentElement.innerHTML='♡ A special moment ♡'"></div>
-    <div class="photo"><img src="photo3.jpg" alt="A little happiness" onerror="this.parentElement.innerHTML='♡ A little happiness ♡'"></div>
-    <div class="photo"><img src="photo4.jpg" alt="Us" onerror="this.parentElement.innerHTML='♡ More memories soon ♡'"></div>
-  </div>
-  <p>More pictures, more memories, and more Christmases together. ♡</p>
-</section>
-
-<section class="final">
-  <div class="eyebrow">One last thing</div>
-  <h2>You're my favorite gift.</h2>
-  <p>Not just this Christmas, but every day.</p>
-  <div class="heart">♡</div>
-  <p style="color:var(--gold)">Merry Christmas, honey. I love you.</p>
-  <button class="btn" onclick="document.getElementById('finalNote').style.display='block'">Tap for one last surprise</button>
-  <p id="finalNote" style="display:none;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--gold)">No matter how many miles are between us, my heart knows where it belongs. ♡</p>
-</section>
-
-<footer>MADE WITH LOVE · JUST FOR YOU ♡</footer>
+<div id="modal">
+ <div id="modalBox">
+  <div class="script">For you ♡</div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalText"></p>
+  <button class="btn" onclick="closeModal()">Close ♡</button>
+ </div>
+</div>
 
 <script>
-const messages = [
-  "If I could wrap one thing for you, it would be a hug that lasts forever. 🎄",
-  "You make ordinary days feel special. Thank you for being my person. 💌",
-  "My Christmas wish is simple: more time with you, more memories, and a future together. ⭐",
-  "Even on difficult days, I still choose us. It's you and me, honey. ❤️"
+const pages=[...document.querySelectorAll(".page")];
+let current=0;
+const song=document.getElementById("ourSong");
+const musicBtn=document.getElementById("musicBtn");
+let musicStarted=false;
+const START_AT=8;
+
+function startMusic(){
+ if(musicStarted)return;
+ song.currentTime=START_AT;
+ song.play().then(()=>{
+  musicStarted=true;
+  musicBtn.classList.add("playing");
+ }).catch(()=>{});
+}
+function startExperience(){
+ startMusic();
+ move(1);
+}
+function toggleMusic(){
+ if(song.paused){
+  if(!musicStarted)song.currentTime=START_AT;
+  song.play().then(()=>{
+   musicStarted=true;
+   musicBtn.classList.add("playing");
+  }).catch(()=>{});
+ }else{
+  song.pause();
+  musicBtn.classList.remove("playing");
+ }
+}
+function move(n){
+ pages[current].classList.remove("active");
+ current=Math.max(0,Math.min(pages.length-1,current+n));
+ pages[current].classList.add("active");
+ document.getElementById("progress").style.width=
+  ((current+1)/pages.length*100)+"%";
+ document.getElementById("backBtn").style.visibility=
+  current===0?"hidden":"visible";
+ document.getElementById("nextBtn").style.visibility=
+  current===pages.length-1?"hidden":"visible";
+ if(current===1)showLetter();
+}
+document.getElementById("backBtn").style.visibility="hidden";
+
+function pop(title,text){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalText").textContent=text;
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+
+const letter="i know that distance isn't always easy, honey. there are days when i wish i could simply reach for your hand, hug you, or sit beside you without needing a screen. but even with all these miles between us, i'm grateful that i get to love you. thank you for being here, for making me smile, and for being someone i look forward to. i can't promise that every day will be perfect, but i can promise that i'll keep trying, keep learning, and keep choosing us. someday, i hope i can read this letter to you while you're right beside me. until then, please remember that you're loved. ♡";
+let typingTimer;
+function showLetter(){
+ clearInterval(typingTimer);
+ const el=document.getElementById("typed");
+ el.textContent="";
+ let i=0;
+ typingTimer=setInterval(()=>{
+  el.textContent+=letter[i++];
+  if(i>=letter.length)clearInterval(typingTimer);
+ },35);
+}
+
+const gifts=[
+ ["A hug from me","if i could teleport right now, i'd be hugging you so tightly. consider this your unlimited virtual hug. 🫂"],
+ ["A reminder","you are loved, appreciated, and important to me. never forget that."],
+ ["A warm hug","close your eyes for a second. imagine me holding you close and telling you everything will be okay."],
+ ["A promise","i'll keep choosing you, listening to you, and growing with you. let's keep building something beautiful."]
 ];
+function gift(i){pop(gifts[i][0],gifts[i][1])}
 
-function showGift(index) {
-  const box = document.getElementById('surprise');
-  document.getElementById('surpriseText').textContent = messages[index];
-  box.classList.add('show');
-  box.scrollIntoView({behavior:'smooth',block:'center'});
+const when=[
+ "i miss you too, honey. i wish i could be there right now, but until then, i'm sending you the biggest hug.",
+ "you don't have to pretend to be okay all the time. i'm here to listen, even on the difficult days.",
+ "i hope you fall asleep feeling safe and loved. if i were there, i'd hold you until you drifted off.",
+ "you are my favorite person. here's a reminder that someone is always cheering for you.",
+ "we may have difficult days, but one difficult day doesn't erase everything we've built. let's always talk and understand each other.",
+ "you make my world a little brighter just by being in it. here's a little smile for you."
+];
+function openWhen(i){pop("Open when... ♡",when[i])}
+
+const wishes=[
+ "may the distance become shorter and our hugs become real.",
+ "may we have more reasons to smile together.",
+ "may all our little dreams find their way to us.",
+ "may we never forget why we chose each other."
+];
+function wish(){
+ document.getElementById("wishResult").textContent=
+  wishes[Math.floor(Math.random()*wishes.length)];
+ fireworks();
+}
+function revealScratch(){
+ document.getElementById("scratchCover").classList.add("hidden");
+ document.getElementById("scratchMessage").classList.remove("hidden");
+ hearts(12);
+}
+function saveWish(){
+ const v=document.getElementById("herWish").value.trim();
+ if(!v){
+  document.getElementById("wishSaved").textContent="write a little something first ♡";
+  return;
+ }
+ try{localStorage.setItem("honeyWish",v)}catch(e){}
+ document.getElementById("wishSaved").textContent=
+  "your answer has been saved on this device ♡";
+}
+function countdown(){
+ const v=document.getElementById("meetDate").value;
+ if(!v)return;
+ const diff=new Date(v+"T00:00:00")-new Date();
+ const days=Math.ceil(diff/86400000);
+ document.getElementById("countdownText").textContent=
+  days>0?days+" days until our dream ♡":
+  days===0?"Today is the day! ♡":"A beautiful memory to look back on ♡";
 }
 
-const audio = document.getElementById('ourSong');
-const playButton = document.getElementById('playButton');
-const statusText = document.getElementById('musicStatus');
+/* SECRET PASSWORD: CHASE ATLANTIC */
+function unlockSecret(){
+ const v=document.getElementById("password").value.trim().toLowerCase();
+ if(v==="chase atlantic"){
+  document.getElementById("secretResult").textContent=
+   "CORRECT! YOU KNOW ME SO WELL ♡";
+  pop("You unlocked my secret 🔐",
+   "you know my favorite band, but do you know my favorite person? it's you, honey. always you. ♡");
+  fireworks();
+ }else{
+  document.getElementById("secretResult").textContent=
+   "hmm, try again honey! 💗";
+ }
+}
 
-async function toggleMusic() {
-  if (audio.paused) {
-    statusText.textContent = "Starting your song... ♡";
-    try {
-      await audio.play();
-    } catch (error) {
-      statusText.textContent = "Couldn't play the song. Check that song.mp3 is uploaded beside index.html.";
-    }
-  } else {
-    audio.pause();
+/* LOVE WHEEL */
+const wheelMessages=[
+ "one million kisses 💋",
+ "a long warm hug 🫂",
+ "a date with me 🌹",
+ "a lifetime of choosing you ♡",
+ "a forehead kiss 😚",
+ "a surprise when we meet 🎁"
+];
+function spinWheel(){
+ const w=document.getElementById("wheel");
+ w.style.transform="rotate("+(1440+Math.random()*1440)+"deg)";
+ setTimeout(()=>{
+  document.getElementById("wheelResult").textContent=
+   wheelMessages[Math.floor(Math.random()*wheelMessages.length)];
+ },4100);
+}
+
+/* MYSTERY PRIZES */
+const prizes=[
+ ["A thousand kisses","you get unlimited kisses from me. redeemable whenever we finally meet. 💋"],
+ ["A forever hug","one hug that lasts as long as you need. 🫂"],
+ ["A secret surprise","C.U.M."],
+ ["A special promise","i'll keep showing up, even on the days when things aren't easy. ♡"],
+ ["A date with me","your next prize is a real date with me when we finally meet. 🌹"],
+ ["The biggest prize","you have my heart. take good care of it, honey. 💗"]
+];
+function prize(i){
+ pop("You opened a mystery prize 🎁",prizes[i][0]+"\n\n"+prizes[i][1]);
+ if(i===2)fireworks();
+}
+
+/* CONSTELLATION */
+const starMessages=[
+ "you make my days brighter.",
+ "you are my favorite hello.",
+ "i'm proud of you.",
+ "i believe in our future.",
+ "i'll keep choosing you."
+];
+let starCount=0;
+function star(i,el){
+ if(el.classList.contains("done"))return;
+ el.classList.add("done");
+ starCount++;
+ document.getElementById("starMessage").textContent=starMessages[i];
+ if(starCount===5){
+  pop("Our universe ✨",
+   "even if we're under different skies, we're looking at the same stars. and somewhere beneath them, i'm thinking of you.");
+  fireworks();
+ }
+}
+
+/* KISS JAR */
+const kisses=[
+ "mwah! 💋","one forehead kiss 😚","a big hug 🫂",
+ "one cheek kiss 💗","a thousand kisses!"
+];
+function shakeJar(){
+ const jar=document.getElementById("jar");
+ jar.classList.remove("shake");
+ void jar.offsetWidth;
+ jar.classList.add("shake");
+ document.getElementById("kissMessage").textContent=
+  kisses[Math.floor(Math.random()*kisses.length)];
+ hearts(8);
+}
+
+/* TREASURE HUNT */
+let clueStep=0;
+const clues=[
+ {q:"Clue 1: I am something you can feel even when we're far apart. What am I?",a:["love"]},
+ {q:"Clue 2: What do we dream of doing when we finally meet?",a:["hug","hugs","embrace"]},
+ {q:"Final clue: What do I call you?",a:["honey","my honey"]}
+];
+function checkClue(){
+ const v=document.getElementById("clueAnswer").value.trim().toLowerCase();
+ if(clues[clueStep].a.includes(v)){
+  clueStep++;
+  document.getElementById("clueAnswer").value="";
+  if(clueStep===clues.length){
+   document.getElementById("clue").textContent="You found the treasure!";
+   document.getElementById("clueResult").textContent=
+    "your treasure is this: my heart. it's yours. ♡";
+   fireworks();
+  }else{
+   document.getElementById("clue").textContent=clues[clueStep].q;
+   document.getElementById("clueResult").textContent="correct! here's the next clue.";
   }
+ }else{
+  document.getElementById("clueResult").textContent="try again, honey ♡";
+ }
 }
 
-audio.addEventListener('play', () => {
-  playButton.textContent = "Ⅱ Pause our song";
-  statusText.textContent = "Playing just for you ♡";
-});
-
-audio.addEventListener('pause', () => {
-  playButton.textContent = "▶ Play our song";
-  if (audio.currentTime > 0) statusText.textContent = "Paused ♡";
-});
-
-audio.addEventListener('error', () => {
-  statusText.textContent = "Song file not found. Please check the filename song.mp3.";
-});
-
-audio.addEventListener('ended', () => {
-  playButton.textContent = "▶ Play our song";
-});
-
-function makeSnow() {
-  const snow = document.createElement('div');
-  snow.className = 'snow';
-  snow.textContent = Math.random() > .5 ? '❄' : '✧';
-  snow.style.left = Math.random() * 100 + 'vw';
-  snow.style.fontSize = (Math.random() * 12 + 8) + 'px';
-  snow.style.animationDuration = (Math.random() * 7 + 7) + 's';
-  document.body.appendChild(snow);
-  setTimeout(() => snow.remove(), 15000);
+/* SNOW GLOBE */
+function snowGlobe(){
+ document.getElementById("snowMessage").textContent=
+  "even in the coldest winter, you make my heart feel warm. ♡";
+ for(let i=0;i<35;i++)floating("❄️");
 }
-setInterval(makeSnow, 350);
+
+/* TWELVE REASONS */
+const reasons=[
+ "your smile","your kindness","your laugh","your little habits",
+ "your beautiful heart","your patience","your honesty","your warmth",
+ "your strength","your silly side","your dreams","simply being you"
+];
+reasons.forEach((r,i)=>{
+ const b=document.createElement("button");
+ b.className="tile";
+ b.textContent="💌 Reason "+(i+1);
+ b.onclick=()=>pop("Reason "+(i+1),
+  r+". i love this about you, honey. ♡");
+ document.getElementById("reasons").appendChild(b);
+});
+
+/* CATCH THE HEARTS */
+let score=0,catchTimer;
+function startCatch(){
+ const area=document.getElementById("catchArea");
+ area.innerHTML="";
+ score=0;
+ document.getElementById("score").textContent="Hearts caught: 0";
+ clearInterval(catchTimer);
+ catchTimer=setInterval(()=>{
+  const h=document.createElement("span");
+  h.className="catchHeart";
+  h.textContent="💗";
+  h.style.left=Math.random()*85+"%";
+  h.style.top=Math.random()*75+"%";
+  h.onclick=()=>{
+   score++;
+   document.getElementById("score").textContent="Hearts caught: "+score;
+   h.remove();
+  };
+  area.appendChild(h);
+  setTimeout(()=>h.remove(),1300);
+ },450);
+ setTimeout(()=>{
+  clearInterval(catchTimer);
+  pop("Game over!","you caught "+score+" hearts! but here's one more: 💗");
+ },12000);
+}
+
+/* FIND THE HEART */
+let ornamentSecret=Math.floor(Math.random()*8);
+function findOrnament(el){
+ if(el.dataset.done)return;
+ el.dataset.done="yes";
+ if([...document.querySelectorAll(".ornament")].indexOf(el)===ornamentSecret){
+  el.textContent="💗";
+  document.getElementById("ornamentResult").textContent=
+   "you found the hidden heart! just like you found a place in mine. ♡";
+  fireworks();
+ }else{
+  el.textContent="✨";
+ }
+}
+
+/* MATCHING GAME */
+const matchValues=["💗","🌹","🎁","⭐","💗","🌹","🎁","⭐"];
+let first=null,locked=false,matches=0;
+function newMatch(){
+ const grid=document.getElementById("matchGrid");
+ grid.innerHTML="";
+ first=null;locked=false;matches=0;
+ [...matchValues].sort(()=>Math.random()-.5).forEach(v=>{
+  const b=document.createElement("button");
+  b.className="match";
+  b.textContent="?";
+  b.dataset.value=v;
+  b.onclick=()=>flipMatch(b);
+  grid.appendChild(b);
+ });
+ document.getElementById("matchResult").textContent="";
+}
+function flipMatch(b){
+ if(locked||b.textContent!=="?")return;
+ b.textContent=b.dataset.value;
+ if(!first){
+  first=b;
+  return;
+ }
+ if(first.dataset.value===b.dataset.value){
+  matches++;
+  first.disabled=true;
+  b.disabled=true;
+  first=null;
+  if(matches===4){
+   document.getElementById("matchResult").textContent=
+    "you matched all the love! ♡";
+   fireworks();
+  }
+ }else{
+  locked=true;
+  const old=first;
+  first=null;
+  setTimeout(()=>{
+   old.textContent="?";
+   b.textContent="?";
+   locked=false;
+  },700);
+ }
+}
+newMatch();
+
+/* FINAL SURPRISE */
+function finalBox(){
+ document.getElementById("finalMessage").textContent=
+  "you are my greatest gift. ♡";
+ fireworks();
+ hearts(30);
+}
+
+/* FLOATING PARTICLES */
+function floating(symbol){
+ const el=document.createElement("span");
+ el.className="floating";
+ el.textContent=symbol;
+ el.style.left=Math.random()*100+"%";
+ el.style.bottom="-30px";
+ el.style.fontSize=(14+Math.random()*20)+"px";
+ el.style.animationDuration=(4+Math.random()*5)+"s";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),9500);
+}
+function hearts(n=1){
+ for(let i=0;i<n;i++)floating("♥");
+}
+setInterval(()=>{
+ floating(["❄️","✨","♥","🌹"][Math.floor(Math.random()*4)]);
+},1100);
+
+/* FIREWORKS */
+function fireworks(){
+ const c=document.getElementById("fireworks");
+ const ctx=c.getContext("2d");
+ c.width=innerWidth;
+ c.height=innerHeight;
+ const particles=[];
+ for(let j=0;j<5;j++){
+  const x=Math.random()*c.width;
+  const y=Math.random()*c.height*.6;
+  for(let i=0;i<35;i++){
+   const a=Math.PI*2*i/35;
+   const s=1+Math.random()*4;
+   particles.push({
+    x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:70
+   });
+  }
+ }
+ function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  particles.forEach(p=>{
+   p.x+=p.vx;
+   p.y+=p.vy;
+   p.vy+=.025;
+   p.life--;
+   ctx.fillStyle="rgba(232,199,121,"+(p.life/70)+")";
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,2,0,Math.PI*2);
+   ctx.fill();
+  });
+  for(let i=particles.length-1;i>=0;i--){
+   if(particles[i].life<=0)particles.splice(i,1);
+  }
+  if(particles.length)requestAnimationFrame(draw);
+ }
+ draw();
+}
 </script>
-
 </body>
 </html>
+
