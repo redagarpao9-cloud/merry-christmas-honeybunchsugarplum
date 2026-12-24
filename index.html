@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10271e">
+<title>For My Honey ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#10271e;
+  --green2:#1b3b2c;
+  --burgundy:#641f32;
+  --gold:#d8b66b;
+  --cream:#f8eedc;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--green);
+  color:var(--cream);
+  font-family:'Montserrat',sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+}
+button {font:inherit;cursor:pointer}
+.snow {
+  position:fixed;
+  top:-15px;
+  color:white;
+  pointer-events:none;
+  z-index:5;
+  animation:fall linear infinite;
+  opacity:.65;
+}
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(360deg)}
+}
+.hero {
+  min-height:100svh;
+  padding:90px 22px 65px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at center,#294b37 0%,#10271e 65%);
+  position:relative;
+}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:10px;
+  text-transform:uppercase;
+}
+h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(60px,14vw,100px);
+  line-height:1.1;
+  color:var(--gold);
+  font-weight:400;
+  margin:25px 0 10px;
+}
+.subtitle {
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  font-style:italic;
+  color:#f5e6cf;
+}
+.heart {
+  color:#d78a91;
+  font-size:30px;
+  margin:22px;
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse {
+  50% {transform:scale(1.3)}
+}
+.gold-line {
+  width:65px;
+  height:1px;
+  background:var(--gold);
+  margin:25px auto;
+}
+.section {
+  padding:85px 22px;
+  max-width:850px;
+  margin:auto;
+}
+.section h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:55px;
+  color:var(--gold);
+  font-weight:400;
+  margin:0 0 20px;
+}
+.section p {
+  line-height:1.9;
+  font-size:14px;
+  color:#eadfce;
+}
+.music-box {
+  background:rgba(255,255,255,.055);
+  border:1px solid rgba(216,182,107,.35);
+  border-radius:20px;
+  padding:25px 18px;
+  max-width:380px;
+  margin:35px auto 0;
+}
+.music-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+  color:var(--gold);
+}
+.music-status {
+  font-size:11px;
+  color:#d8cbb8;
+  margin:12px 0;
+  min-height:16px;
+}
+.btn {
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  border-radius:30px;
+  padding:13px 25px;
+  margin:8px 5px;
+  font-size:11px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+.btn:hover {
+  background:var(--gold);
+  color:var(--green);
+}
+.btn.primary {
+  background:var(--gold);
+  color:var(--green);
+}
+.letter {
+  background:#f5ead5;
+  color:#35271e;
+  padding:35px 27px;
+  border-radius:5px;
+  max-width:570px;
+  margin:30px auto;
+  box-shadow:0 15px 45px #0004;
+  transform:rotate(-1deg);
+}
+.letter h3 {
+  font-family:'Great Vibes',cursive;
+  color:#76283b;
+  font-size:40px;
+  font-weight:400;
+  margin:0 0 20px;
+}
+.letter p {
+  color:#493a30;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  line-height:1.8;
+  text-align:left;
+}
+.gifts {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  max-width:550px;
+  margin:30px auto;
+}
+.gift {
+  min-height:125px;
+  background:linear-gradient(145deg,#762b40,#4b1729);
+  border:1px solid #c49c59;
+  border-radius:15px;
+  padding:20px 10px;
+  color:var(--cream);
+  transition:.3s;
+}
+.gift:hover {transform:translateY(-5px)}
+.gift span {
+  display:block;
+  font-size:30px;
+  margin-bottom:10px;
+}
+.gift small {font-size:11px;letter-spacing:1px}
+.surprise {
+  display:none;
+  background:rgba(255,255,255,.07);
+  border:1px solid #b99a5c;
+  padding:25px;
+  border-radius:15px;
+  max-width:500px;
+  margin:20px auto;
+  animation:appear .5s ease;
+}
+.surprise.show {display:block}
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.photos {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  max-width:570px;
+  margin:30px auto;
+}
+.photo {
+  min-height:190px;
+  background:linear-gradient(145deg,#294b37,#641f32);
+  border:1px solid #b99a5c;
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#f5e6cf;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+}
+.photo img {
+  width:100%;
+  height:100%;
+  min-height:190px;
+  object-fit:cover;
+}
+.final {
+  padding:100px 20px;
+  background:linear-gradient(#10271e,#1b3428);
+}
+.final h2 {
+  font-family:'Great Vibes',cursive;
+  color:var(--gold);
+  font-size:65px;
+  font-weight:400;
+}
+footer {
+  padding:25px;
+  color:#bcae98;
+  font-size:10px;
+  letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <div class="eyebrow">December 25 · A little Christmas surprise</div>
+  <h1>Merry Christmas,<br>My Honey</h1>
+  <div class="subtitle">A little piece of my heart, just for you.</div>
+  <div class="heart">♡</div>
+  <div class="gold-line"></div>
+  <p>Even miles apart, you're my favorite part of Christmas.</p>
+  <button class="btn primary" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+    Open your surprise ↓
+  </button>
+</div>
+
+<section class="section" id="music">
+  <div class="eyebrow">First, a song for you</div>
+  <h2>Our little soundtrack</h2>
+  <p>I wish I could be beside you right now, listening to this together.</p>
+
+  <div class="music-box">
+    <div style="font-size:30px">♫ ♡</div>
+    <div class="music-title">A song for my honey</div>
+    <div class="music-status" id="musicStatus">Ready when you are ♡</div>
+    <button class="btn primary" id="playButton" onclick="toggleMusic()">▶ Play our song</button>
+    <audio id="ourSong" src="song.mp3" preload="auto" loop playsinline></audio>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Something from my heart</div>
+  <h2>A letter for you</h2>
+  <div class="letter">
+    <h3>My dearest honey,</h3>
+    <p>
+      Merry Christmas, my love. ♡
+      <br><br>
+      I wish I could hold your hand, hug you tightly, and spend this Christmas right beside you. Even though distance keeps us apart, please know that you're always close to my heart.
+      <br><br>
+      Thank you for being part of my life, for the little moments, the laughter, and even the days when things aren't easy. I may not be perfect, but I want to keep learning how to love you better.
+      <br><br>
+      I hope this Christmas reminds you how special you are to me. I can't wait for the day when we no longer have to celebrate through a screen.
+      <br><br>
+      Until then, it's still you. Always you.
+      <br><br>
+      With all my love,<br>
+      Your honey ♡
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">A few little surprises</div>
+  <h2>Open your gifts</h2>
+  <p>Each little present has something I want you to know.</p>
+
+  <div class="gifts">
+    <button class="gift" onclick="showGift(0)"><span>🎁</span><small>OPEN ME</small></button>
+    <button class="gift" onclick="showGift(1)"><span>💌</span><small>A LITTLE NOTE</small></button>
+    <button class="gift" onclick="showGift(2)"><span>⭐</span><small>MY WISH</small></button>
+    <button class="gift" onclick="showGift(3)"><span>❤️</span><small>ONE MORE THING</small></button>
+  </div>
+
+  <div class="surprise" id="surprise">
+    <p id="surpriseText"></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Little memories</div>
+  <h2>Our favorite moments</h2>
+  <p>I'll always treasure the memories we make, big or small.</p>
+  <div class="photos">
+    <div class="photo"><img src="photo1.jpg" alt="Our memory" onerror="this.parentElement.innerHTML='♡ Our memory ♡'"></div>
+    <div class="photo"><img src="photo2.jpg" alt="A special moment" onerror="this.parentElement.innerHTML='♡ A special moment ♡'"></div>
+    <div class="photo"><img src="photo3.jpg" alt="A little happiness" onerror="this.parentElement.innerHTML='♡ A little happiness ♡'"></div>
+    <div class="photo"><img src="photo4.jpg" alt="Us" onerror="this.parentElement.innerHTML='♡ More memories soon ♡'"></div>
+  </div>
+  <p>More pictures, more memories, and more Christmases together. ♡</p>
+</section>
+
+<section class="final">
+  <div class="eyebrow">One last thing</div>
+  <h2>You're my favorite gift.</h2>
+  <p>Not just this Christmas, but every day.</p>
+  <div class="heart">♡</div>
+  <p style="color:var(--gold)">Merry Christmas, honey. I love you.</p>
+  <button class="btn" onclick="document.getElementById('finalNote').style.display='block'">Tap for one last surprise</button>
+  <p id="finalNote" style="display:none;font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--gold)">No matter how many miles are between us, my heart knows where it belongs. ♡</p>
+</section>
+
+<footer>MADE WITH LOVE · JUST FOR YOU ♡</footer>
+
+<script>
+const messages = [
+  "If I could wrap one thing for you, it would be a hug that lasts forever. 🎄",
+  "You make ordinary days feel special. Thank you for being my person. 💌",
+  "My Christmas wish is simple: more time with you, more memories, and a future together. ⭐",
+  "Even on difficult days, I still choose us. It's you and me, honey. ❤️"
+];
+
+function showGift(index) {
+  const box = document.getElementById('surprise');
+  document.getElementById('surpriseText').textContent = messages[index];
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+const audio = document.getElementById('ourSong');
+const playButton = document.getElementById('playButton');
+const statusText = document.getElementById('musicStatus');
+
+async function toggleMusic() {
+  if (audio.paused) {
+    statusText.textContent = "Starting your song... ♡";
+    try {
+      await audio.play();
+    } catch (error) {
+      statusText.textContent = "Couldn't play the song. Check that song.mp3 is uploaded beside index.html.";
+    }
+  } else {
+    audio.pause();
+  }
+}
+
+audio.addEventListener('play', () => {
+  playButton.textContent = "Ⅱ Pause our song";
+  statusText.textContent = "Playing just for you ♡";
+});
+
+audio.addEventListener('pause', () => {
+  playButton.textContent = "▶ Play our song";
+  if (audio.currentTime > 0) statusText.textContent = "Paused ♡";
+});
+
+audio.addEventListener('error', () => {
+  statusText.textContent = "Song file not found. Please check the filename song.mp3.";
+});
+
+audio.addEventListener('ended', () => {
+  playButton.textContent = "▶ Play our song";
+});
+
+function makeSnow() {
+  const snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.textContent = Math.random() > .5 ? '❄' : '✧';
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.fontSize = (Math.random() * 12 + 8) + 'px';
+  snow.style.animationDuration = (Math.random() * 7 + 7) + 's';
+  document.body.appendChild(snow);
+  setTimeout(() => snow.remove(), 15000);
+}
+setInterval(makeSnow, 350);
+</script>
+
+</body>
+</html>
